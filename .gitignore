@@ -1,0 +1,40 @@
+
+# Python virtual environments
+venv/
+.venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Local database
+database/smartclean.db
+database/*.db-journal
+
+# Environment variables and secrets
+.env
+.env.*
+
+# IDE and editor files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files and logs
+*.tmp
+*.log
+
+# Test-generated files
+test_files/monitor_test/
+
+# Backup files
+*_backup.py
+
+# Temporary test scripts
+test_delete.py
+test_reminder.py
