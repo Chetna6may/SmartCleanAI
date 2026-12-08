@@ -1,354 +1,111 @@
-﻿
+# SmartClean AI — Intelligent Storage Management System
 
-# SmartClean AI - Intelligent Storage Management System
+SmartClean AI helps users monitor files, identify duplicate images, review storage usage, and make safer cleanup decisions.
 
+## Two separate modes
 
+### 1. Local desktop mode
+Runs on your own computer and retains the project's full local features:
+- Watchdog monitoring of your Windows Downloads folder
+- File classification and SQLite file history
+- SHA-256 exact duplicate detection and pHash/histogram similar-image grouping
+- Storage analytics and age/size-based review recommendations
+- Keep Forever, Keep for 6 Months, Remind Later, and confirmed Delete decisions
+- Desktop reminders through Plyer
+- User-confirmed moves to the Windows Recycle Bin through Send2Trash
 
-SmartClean AI is a Python-based intelligent storage management system designed to help users monitor, organize, analyze, and manage files efficiently.
+### 2. Hosted cloud demo
+Deploy **streamlit_app.py** as the Streamlit entry point. It provides:
+- A polished dashboard with illustrative sample data
+- Category and storage charts
+- File history and review suggestions
+- An upload analyzer for files a visitor explicitly chooses
+- Exact duplicate checking for uploaded files using SHA-256
+- CSV export and image previews
 
+**Cloud limitation:** A hosted app runs on a remote server. It cannot access a visitor's local Downloads folder, personal disk, desktop notifications, or Windows Recycle Bin. The cloud demo never deletes or modifies uploaded files. It uses sample data unless the visitor chooses uploads.
 
+## Technology stack
 
-It combines automated file monitoring, intelligent file classification, image duplicate detection, storage analytics, and smart cleanup recommendations to make file management safer and easier.
+Python, Streamlit, SQLite, Pandas, Pillow, ImageHash, Watchdog, SHA-256, Plyer, Send2Trash.
 
-
-
-## Key Features
-
-
-
-- **Automated File Monitoring:** Monitors the Downloads folder and detects newly created or downloaded files.
-
-- **File Classification:** Categorizes files into Images, Documents, Videos, Audio, Archives, Installers, Code Files, Screenshots, and Others.
-
-- **Duplicate Image Detection:** Identifies exact duplicates using SHA-256 hashing and visually similar images using perceptual hashing and histogram comparison.
-
-- **Safe Duplicate Review:** Recommends which exact duplicate to retain and requires user confirmation before moving files to the Recycle Bin.
-
-- **Screenshot Detection:** Identifies potential screenshots using image dimensions, aspect ratios, and filename patterns.
-
-- **Storage Analytics:** Displays file counts, category-wise storage information, and storage usage.
-
-- **Smart Cleanup Recommendations:** Suggests files for review based on their age and size.
-
-- **File Decision Engine:** Allows users to keep files, schedule reminders, or move selected files to the Recycle Bin.
-
-- **Reminder System:** Provides desktop notifications for files requiring review.
-
-- **Interactive Dashboard:** Provides a Streamlit dashboard for monitoring file information, reviewing duplicates, and managing cleanup.
-
-
-
-## Technology Stack
-
-
-
-| Technology | Purpose |
-
-|---|---|
-
-| Python | Core application logic |
-
-| SQLite | File metadata and history |
-
-| Streamlit | Interactive dashboard |
-
-| Pandas | Data handling |
-
-| Pillow | Image processing |
-
-| ImageHash | Perceptual image hashing |
-
-| Watchdog | Real-time file monitoring |
-
-| SHA-256 | Exact duplicate detection |
-
-| Plyer | Desktop notifications |
-
-| Send2Trash | Safe file removal |
-
-
-
-## Project Structure
-
-
+## Project structure
 
 ```text
-
 SmartCleanAI/
-
-|
-
-|-- agent/
-
-|   |-- cleanup_recommender.py
-
-|   |-- decision_engine.py
-
-|   |-- duplicate_review.py
-
-|   |-- file_classifier.py
-
-|   |-- file_monitor.py
-
-|   |-- scheduler.py
-
-|   |-- storage_analytics.py
-
-|
-
-|-- dashboard/
-
-|   |-- app.py
-
-|
-
-|-- database/
-
-|   |-- db.py
-
-|
-
-|-- image_engine/
-
-|   |-- duplicate_detector.py
-
-|   |-- screenshot_detector.py
-
-|
-
-|-- notifications/
-
-|   |-- notifier.py
-
-|
-
-|-- test_files/
-
-|
-
-|-- main.py
-
-|-- requirements.txt
-
-|-- .gitignore
-
-|-- README.md
-
+├── agent/                    # Local agent package import paths
+├── database/                 # SQLite package import path
+├── image_engine/             # Image analysis package import paths
+├── notifications/            # Desktop notification package import path
+├── app.py                    # Local dashboard (local DB + Downloads)
+├── streamlit_app.py          # Cloud-safe public demo
+├── main.py                   # Local CLI menu
+├── db.py                     # SQLite implementation
+├── file_monitor.py           # Watchdog local monitor
+├── decision_engine.py        # Local review and safe removal
+├── duplicate_detector.py     # SHA-256 + pHash/histogram
+├── duplicate_review.py       # Local duplicate review
+├── file_classifier.py
+├── cleanup_recommender.py
+├── scheduler.py
+├── storage_analytics.py
+├── screenshot_detector.py
+├── notifier.py
+├── requirements.txt
+└── README.md
 ```
 
+The package files in `agent/`, `database/`, `image_engine/`, and `notifications/` expose the existing root modules through the import paths used by `main.py`.
 
+## Run locally on Windows
 
-## Installation and Setup
-
-
-
-### 1. Clone the repository
-
-
-
-```bash
-
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-
-cd SmartCleanAI
-
-```
-
-
-
-Replace the placeholder with your actual GitHub repository URL.
-
-
-
-### 2. Create a virtual environment
-
-
-
-```bash
-
-python -m venv venv
-
-```
-
-
-
-### 3. Activate the virtual environment
-
-
-
-For Windows PowerShell:
-
-
+Open PowerShell in the project folder:
 
 ```powershell
-
-.\venv\Scripts\Activate.ps1
-
-```
-
-
-
-### 4. Install dependencies
-
-
-
-```bash
-
-pip install -r requirements.txt
-
-```
-
-
-
-The SQLite database and required table are initialized automatically when the application starts.
-
-
-
-## Running the Application
-
-
-
-### Command-Line Application
-
-
-
-```bash
-
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 python main.py
-
 ```
 
+To launch the **local dashboard** in a second terminal:
 
-
-The application provides the following menu options:
-
-
-
-1. Start File Monitoring
-
-2. Review Duplicate Images
-
-3. View Storage Analytics
-
-4. View Cleanup Recommendations
-
-5. Review a File using the Decision Engine
-
-6. Check File Reminders
-
-7. Detect Screenshots
-
-8. Exit
-
-
-
-### Streamlit Dashboard
-
-
-
-Open another terminal, activate the virtual environment, and run:
-
-
-
-```bash
-
-streamlit run dashboard/app.py
-
+```powershell
+streamlit run app.py
 ```
 
+The local dashboard reads the local SQLite database and can scan the current user's Downloads folder after the user starts a scan. Start the separate CLI monitor when you want continuous file monitoring.
 
+## Deploy the hosted demo
 
-The interactive dashboard will open in your browser.
+In Streamlit Community Cloud, select this repository and set **Main file path** to:
 
+```text
+streamlit_app.py
+```
 
+Install dependencies from `requirements.txt`. Do not deploy `app.py` as the public demo entry point: that file is intentionally the local dashboard and uses the computer/server's local filesystem.
 
-## Duplicate Detection Approach
+## Duplicate detection
 
+- **Exact duplicates:** SHA-256 hashes are compared. Matching hashes mean identical file bytes.
+- **Visually similar images:** the local image engine combines perceptual hashing with normalized histogram comparison to find likely similar images. Similarity is a review hint, not proof of identical content.
+- Exact duplicate review recommends protecting one copy. Similar-looking images are left for manual inspection.
 
+## Safe file management
 
-SmartClean AI uses two approaches to identify duplicate images.
+The local decision engine supports Keep Forever, Keep for 6 Months, Remind Later (7, 15 or 30 days), and Delete after explicit confirmation. Send2Trash moves the selected file to the operating system's Recycle Bin/trash; it is not a permanent-delete operation. The database is updated after a successful move.
 
+The hosted demo does not provide a delete action.
 
+## Data and privacy
 
-### 1. Exact Duplicate Detection
-
-
-
-SHA-256 hashing generates a content hash for each image. Images with matching hashes are identified as exact duplicates.
-
-
-
-### 2. Visually Similar Image Detection
-
-
-
-Perceptual hashing and image histogram comparison help identify visually similar images, including resized or slightly modified copies.
-
-
-
-The system recommends retaining one copy for exact duplicates. Visually similar images are presented for manual review rather than automatic removal.
-
-
-
-## Safe File Management
-
-
-
-File safety is a key design principle of SmartClean AI.
-
-
-
-- No automatic file deletion.
-
-- User confirmation is required before removing selected files.
-
-- Selected files are moved to the system Recycle Bin using Send2Trash.
-
-- Database records are updated after successful file removal.
-
-- Cleanup recommendations do not independently remove files.
-
-- The recommended copy in an exact duplicate group is protected from removal through the review workflow.
-
-
-
-## Future Enhancements
-
-
-
-- AI-powered file organization and categorization.
-
-- Advanced duplicate detection for documents and videos.
-
-- Cloud storage integration.
-
-- Improved cleanup recommendations based on user behavior.
-
-- Advanced storage optimization and reporting.
-
-- More detailed file analysis and visualization.
-
-
+- The local SQLite database is created on the user's computer and should not be committed.
+- Cloud sample records are illustrative, not personal device information.
+- Upload analysis is limited to files deliberately selected in the browser upload control. Avoid uploading sensitive files to a public demo.
+- No cloud feature grants access to a visitor's local folders or Recycle Bin.
 
 ## Author
 
-
-
-**Chetna Vaswani**
-
-
-
+**Chetna Vaswani**  
 Computer Engineering Student
-
-
-
----
-
-
-
-SmartClean AI - Making file management smarter, safer, and more efficient.
-
-
-
-
-
